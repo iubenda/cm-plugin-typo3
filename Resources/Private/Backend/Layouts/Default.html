@@ -1,32 +1,49 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:be.container>
-    <div class="typo3-fullDoc">
-        <div id="typo3-docheader">
-            <div class="typo3-docheader-functions">
-                <div class="left">
-                    <f:be.buttons.csh />
-                </div>
-                <div class="right">
-                    <f:be.pagePath />
-                    <f:be.pageInfo />
-                </div>
-            </div>
-            <div class="typo3-docheader-buttons">
-                <div class="left">
-
-                </div>
-                <div class="right">
-                    <f:be.buttons.shortcut />
-                </div>
-            </div>
-
-        </div>
-        <div id="typo3-docbody">
-            <div id="typo3-inner-docbody">
-                <f:flashMessages />
-                <f:render section="content" />
-            </div>
-        </div>
-    </div>
-</f:be.container>
+<style>
+.cm-module{max-width:860px}
+.cm-module .card{border:none;border-radius:10px;box-shadow:0 2px 12px rgba(9,59,102,.12);overflow:hidden}
+.cm-module .card-header{background:linear-gradient(135deg,#093b66 0%,#1d6aad 100%);border-bottom:none;padding:18px 28px;display:flex;align-items:center;gap:12px}
+.cm-module .card-header .card-title{color:#fff;font-size:18px;font-weight:600;margin:0}
+.cm-module .cm-card-logo{height:34px;width:auto;filter:brightness(0) invert(1);flex-shrink:0}
+.cm-module .card-body{padding:32px 28px}
+.cm-module .cm-field{margin-bottom:28px}
+.cm-module .cm-field:last-of-type{margin-bottom:0}
+.cm-module .cm-divider{border:none;border-top:1px solid #e8edf2;margin:0 0 28px}
+.cm-module .form-label{font-weight:600;font-size:13.5px;color:#1e2d3d;margin-bottom:8px;display:block}
+.cm-module .form-label .text-danger{font-weight:400}
+.cm-module .form-control{border:1.5px solid #cdd5de;border-radius:7px;padding:9px 13px;font-size:14px;color:#1e2d3d;background:#fff;transition:border-color .18s,box-shadow .18s;width:100%;box-sizing:border-box}
+.cm-module .form-control:focus{border-color:#529ed8;box-shadow:0 0 0 3px rgba(82,158,216,.18);outline:none}
+.cm-module .form-control::placeholder{color:#a8b5c2;font-size:13.5px}
+.cm-module textarea.form-control{resize:vertical;min-height:110px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.cm-module .cm-radio-group{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.cm-module .cm-radio-option{display:flex;align-items:center;gap:9px;background:#f5f8fb;border:1.5px solid #cdd5de;border-radius:7px;padding:10px 18px;cursor:pointer;transition:border-color .15s,background .15s;min-width:150px}
+.cm-module .cm-radio-option:has(input:checked){border-color:#529ed8;background:#edf5fb}
+.cm-module .cm-radio-option input[type="radio"]{width:16px;height:16px;accent-color:#093b66;cursor:pointer;flex-shrink:0;margin:0}
+.cm-module .cm-radio-option label{font-weight:500;font-size:14px;color:#1e2d3d;cursor:pointer;margin:0;user-select:none}
+.cm-module .cm-error{color:#c0392b;font-size:12.5px;margin-top:5px;min-height:18px}
+.cm-module details{margin-top:8px}
+.cm-module details summary{color:#529ed8;font-size:12.5px;cursor:pointer;user-select:none;list-style:none;display:inline-flex;align-items:center;gap:5px}
+.cm-module details summary::-webkit-details-marker{display:none}
+.cm-module details summary::before{content:'▶';font-size:9px;transition:transform .2s;display:inline-block}
+.cm-module details[open] summary::before{transform:rotate(90deg)}
+.cm-module details summary:hover{color:#093b66}
+.cm-module .cm-help-image{max-width:700px;width:100%;height:auto;border:1px solid #dde4ec;border-radius:6px;display:block;margin-top:8px}
+.cm-module .typo3-messages{margin-bottom:24px}
+.cm-module .typo3-messages .alert{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:7px;font-size:13.5px;border-width:1.5px;border-style:solid}
+.cm-module .typo3-messages .alert-success{background:#edf7f0;border-color:#27ae60;color:#1a6e38}
+.cm-module .typo3-messages .alert-warning{background:#fef9ec;border-color:#f39c12;color:#7d5a00}
+.cm-module .typo3-messages .alert-danger{background:#fdf0ee;border-color:#e74c3c;color:#7b1e18}
+.cm-module .typo3-messages .alert .icon,.cm-module .typo3-messages .media-left{display:none}
+.cm-module .typo3-messages .media-body,.cm-module .typo3-messages .alert-message{margin:0}
+.cm-module .typo3-messages .alert-title{font-size:13.5px;font-weight:600;margin:0 0 2px}
+.cm-module .typo3-messages .media{display:contents}
+.cm-module .cm-submit-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:8px}
+.cm-module .btn-primary{background-color:#093b66;border-color:#093b66;padding:10px 30px;font-weight:600;font-size:14px;border-radius:7px;transition:background-color .18s;letter-spacing:.01em;color:#fff;cursor:pointer;border-style:solid}
+.cm-module .btn-primary:hover,.cm-module .btn-primary:focus{background-color:#1d6aad;border-color:#1d6aad}
+.cm-module .cm-footnote{font-size:12.5px;color:#7a8fa0}
+.cm-module .cm-footnote a{color:#529ed8}
+.cm-module .cm-setup-steps{padding-left:22px}
+.cm-module .cm-setup-steps li{padding-bottom:8px;font-size:14px;color:#2c3e50}
+</style>
+<f:render section="content" />
 </html>

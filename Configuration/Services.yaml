@@ -1,0 +1,13 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  CONSENTMANGER\ConsentmanagerV2\:
+    resource: '../Classes/*'
+
+  CONSENTMANGER\ConsentmanagerV2\Controller\ConsentmanagerController:
+    public: true
+    tags:
+      - name: backend.controller

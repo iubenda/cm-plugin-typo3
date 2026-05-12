@@ -1,103 +1,113 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 <f:section name="content">
-    <link href="{filePaths.customCheckerCss}" rel="stylesheet" type="text/css" />
-    <script src="{filePaths.jsScript}"></script>
-    <div class="contentbg-edit">
-      <div class="container">
-          <h1><f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.settings" /></h1>
-          <div class="tx_consentmanager">
-              <f:form action="check" name="customer" id="check" enctype="multipart/form-data">
-                  <div class="form-group">
-                      <div class="row">
-                          <div class="col-sm-12">
-                              <label><f:translate key="tx_consentmanagerv2_domain_model_consentmanager.cmp_id" /></label>
-                          </div>
-                          <div class="col-sm-12">
-                              <input type="text" name="tx_consentmanagerv2_web_consentmanagerv2consentmanagerv2[cmpId]" id="cmpId"  value="{consentmanagers.cmp_id}" class="form-control">
-                              <span id="cmpIdError"></span>
-                          </div>
-                          <div class="col-sm-12">
-                              <div class="image-blk">
-                                  <f:image src="EXT:consentmanager_v2/Resources/Public/images/cmpcodeid.png" alt="cmpcodeid" width="500c" height="168" />
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-                  <div class="form-group mt-15 mb-15">
-                      <div class="row">
-                          <div class="col-sm-12">
-                              <label><f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.blocking-mode" /></label>
-                          </div>    
-                          <div class="col-sm-12">
-                              <f:if condition="{consentmanagers} == ''">
-                                  <f:then>
-                                      <input type="radio" name="tx_consentmanagerv2_web_consentmanagerv2consentmanagerv2[type]" id="type" value="automatic" /> <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.blocking-mode.opt1" /> &nbsp;&nbsp;
-                                      <input type="radio" name="tx_consentmanagerv2_web_consentmanagerv2consentmanagerv2[type]" id="type" value="semi_automatic" /> <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.blocking-mode.opt2" />
-                                  </f:then>
-                                  <f:else>
-                                      <input type="radio" name="tx_consentmanagerv2_web_consentmanagerv2consentmanagerv2[type]" id="type" value="automatic" <f:if condition="{consentmanagers.type} == 'automatic'">checked</f:if> /> <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.blocking-mode.opt1" /> &nbsp;&nbsp;
-                                      <input type="radio" name="tx_consentmanagerv2_web_consentmanagerv2consentmanagerv2[type]" id="type" value="semi_automatic" <f:if condition="{consentmanagers.type} == 'semi_automatic'">checked</f:if> /> <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.blocking-mode.opt2" />
-                                  </f:else>
-                              </f:if>
-                             <span id="typeError"></span>
-                          </div>
-                      </div>
-                  </div>
-                  <div class="form-group">
-                      <div class="row">
-                          <div class="col-sm-12">
-                              <label><f:translate key="tx_consentmanagerv2_domain_model_consentmanager.cdnurl" /></label>
-                          </div>
-                          <div class="col-sm-12">
-                              <input type="text" name="tx_consentmanagerv2_web_consentmanagerv2consentmanagerv2[cdnurl]" id="cdnUrl" value="{consentmanagers.cdnurl}" class="form-control" placeholder="https://cdn.consentmanager.net">
-                          </div>
-                          <div class="col-sm-12">
-                              <div class="image-blk">
-                                  <f:image src="EXT:consentmanager_v2/Resources/Public/images/cmpcdn.png" alt="cmpcdn" width="500c" height="168" />
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-                  <div class="form-group">
-                      <div class="row">
-                          <div class="col-sm-12">
-                              <label><f:translate key="tx_consentmanagerv2_domain_model_consentmanager.deliveryurl" /></label>
-                          </div>
-                          <div class="col-sm-12">
-                              <input type="text" name="tx_consentmanagerv2_web_consentmanagerv2consentmanagerv2[deliveryurl]" id="deliveryUrl" value="{consentmanagers.deliveryurl}" class="form-control" placeholder="https://delivery.consentmanager.net">
-                          </div>
-                          <div class="col-sm-12">
-                              <div class="image-blk">
-                                  <f:image src="EXT:consentmanager_v2/Resources/Public/images/cmphost.jpg" alt="cmphost" width="500c" height="168" />
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-                  <div class="form-group">
-                      <div class="row">
-                          <div class="col-sm-12"> 
-                              <label><f:translate key="tx_consentmanagerv2_domain_model_consentmanager.custom_field" /></label>
-                          </div>
-                          <div class="col-sm-12">
-                              <f:form.textarea name="customField" value="{consentmanagers.custom_field}" id="customField" class="form-control" rows="6" />
-                          </div>
-                      </div>
-                  </div>
-                  <div class="form-group text-center">
-                      <div class="row">
-                          <div class="col-sm-12">
-                              <button type="button" class="btn btn-success" id="submitButton"><f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.submit" /></button>
-                          </div>
-                      </div>
-                  </div>
-              </f:form>
-              <div>
-                  <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.footernote" /> <a href="https://www.consentmanager.net/" target="_blank">https://www.consentmanager.net/</a>
-              </div>
-          </div>
-      </div>
-  </div>
-  <script src="{filePaths.customScript}"></script>
+
+    <div class="cm-module">
+        <div class="card">
+            <div class="card-header d-flex align-items-center gap-3">
+                <f:image src="EXT:consentmanager_v2/Resources/Public/Icons/cmplogo.svg" alt="Consent Manager" class="cm-card-logo" style="height:34px;width:auto;flex-shrink:0;" />
+                <h2 class="card-title">
+                    <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.settings" />
+                </h2>
+            </div>
+            <div class="card-body">
+                <f:flashMessages />
+                <f:form action="check" name="customer" id="consentmanagerForm">
+
+                    <div class="cm-field">
+                        <label class="form-label" for="cmpId">
+                            <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.cmp_id" />
+                            <span class="text-danger ms-1">*</span>
+                        </label>
+                        <f:form.textfield name="cmpId" value="{consentmanagers.cmp_id}" id="cmpId" class="form-control" />
+                        <div id="cmpIdError" class="cm-error"></div>
+                        <details class="mt-1">
+                            <summary>Where to find my CMP Code-ID?</summary>
+                            <div>
+                                <f:image src="EXT:consentmanager_v2/Resources/Public/images/cmpcodeid.png" alt="CMP Code-ID location" class="cm-help-image" />
+                            </div>
+                        </details>
+                    </div>
+
+                    <hr class="cm-divider" />
+
+                    <div class="cm-field">
+                        <label class="form-label">
+                            <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.blocking-mode" />
+                            <span class="text-danger ms-1">*</span>
+                        </label>
+                        <div class="cm-radio-group">
+                            <div class="cm-radio-option">
+                                <f:form.radio name="type" value="automatic" checked="{typeAutomatic}" id="typeAutomatic" />
+                                <label for="typeAutomatic">
+                                    <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.blocking-mode.opt1" />
+                                </label>
+                            </div>
+                            <div class="cm-radio-option">
+                                <f:form.radio name="type" value="semi_automatic" checked="{typeSemiAutomatic}" id="typeSemiAutomatic" />
+                                <label for="typeSemiAutomatic">
+                                    <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.blocking-mode.opt2" />
+                                </label>
+                            </div>
+                        </div>
+                        <div id="typeError" class="cm-error"></div>
+                    </div>
+
+                    <hr class="cm-divider" />
+
+                    <div class="cm-field">
+                        <label class="form-label" for="cdnUrl">
+                            <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.cdnurl" />
+                        </label>
+                        <f:form.textfield name="cdnurl" value="{consentmanagers.cdnurl}" id="cdnUrl" class="form-control" placeholder="https://cdn.consentmanager.net" />
+                        <div id="cdnUrlError" class="cm-error"></div>
+                        <details class="mt-1">
+                            <summary>Where to find CDN URL?</summary>
+                            <div>
+                                <f:image src="EXT:consentmanager_v2/Resources/Public/images/cmpcdn.png" alt="CDN URL location" class="cm-help-image" />
+                            </div>
+                        </details>
+                    </div>
+
+                    <hr class="cm-divider" />
+
+                    <div class="cm-field">
+                        <label class="form-label" for="deliveryUrl">
+                            <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.deliveryurl" />
+                        </label>
+                        <f:form.textfield name="deliveryurl" value="{consentmanagers.deliveryurl}" id="deliveryUrl" class="form-control" placeholder="https://delivery.consentmanager.net" />
+                        <div id="deliveryUrlError" class="cm-error"></div>
+                        <details class="mt-1">
+                            <summary>Where to find Delivery URL?</summary>
+                            <div>
+                                <f:image src="EXT:consentmanager_v2/Resources/Public/images/cmphost.png" alt="Delivery URL location" class="cm-help-image" />
+                            </div>
+                        </details>
+                    </div>
+
+                    <hr class="cm-divider" />
+
+                    <div class="cm-field">
+                        <label class="form-label" for="customField">
+                            <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.custom_field" />
+                        </label>
+                        <f:form.textarea name="customField" value="{consentmanagers.custom_field}" id="customField" class="form-control" rows="5" />
+                    </div>
+
+                    <div class="cm-submit-row">
+                        <button type="submit" class="btn btn-primary" id="submitButton">
+                            <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.submit" />
+                        </button>
+                        <span class="cm-footnote">
+                            <f:translate key="LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang.xlf:tx_consentmanagerv2_domain_model_consentmanager.footernote" />
+                            <a href="https://www.consentmanager.net/" target="_blank">consentmanager.net</a>
+                        </span>
+                    </div>
+
+                </f:form>
+            </div>
+        </div>
+    </div>
+
 </f:section>
 </html>

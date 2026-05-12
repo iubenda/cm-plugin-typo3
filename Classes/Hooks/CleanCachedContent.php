@@ -8,7 +8,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * Class GlobalSettings
  * @package CONSENTMANGER\ConsentmanagerV2\Hooks
  */
-class GlobalSettings
+class CleanCachedContent
 {
     /**
      * clean cache content from FrontendRenderer, hook is called after Caching
