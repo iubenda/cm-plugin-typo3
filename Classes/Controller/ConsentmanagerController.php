@@ -1,151 +1,77 @@
 <?php
 namespace CONSENTMANGER\ConsentmanagerV2\Controller;
 
+use CONSENTMANGER\ConsentmanagerV2\Domain\Repository\ConsentmanagerRepository;
+use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Page\PageRenderer;
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\PathUtility;
-use TYPO3\CMS\Core\Utility\VersionNumberUtility;
-use TYPO3\CMS\Core\Messaging\FlashMessage;
+use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
-/***
- *
- * This file is part of the "Consent Manager" Extension for TYPO3 CMS.
- *
- * For the full copyright and license information, please read the
- * LICENSE.txt file that was distributed with this source code.
- *
- *  (c) 2021 consentmanager AB <info@consentmanager.net>, consentmanager AB
- *
- ***/
-/**
- * ConsentmanagerController
- */
-class ConsentmanagerController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
+class ConsentmanagerController extends ActionController
 {
+    protected ?ConsentmanagerRepository $consentmanagerRepository = null;
 
-    /**
-     * consentmanagerRepository
-     * 
-     * @var \CONSENTMANGER\ConsentmanagerV2\Domain\Repository\ConsentmanagerRepository
-     */
-    protected $consentmanagerRepository = null;
+    public function __construct(protected readonly PageRenderer $pageRenderer)
+    {
+    }
 
-    /**
-     * @param \CONSENTMANGER\ConsentmanagerV2\Domain\Repository\ConsentmanagerRepository $consentmanagerRepository
-     */
-    public function injectConsentmanagerRepository(\CONSENTMANGER\ConsentmanagerV2\Domain\Repository\ConsentmanagerRepository $consentmanagerRepository)
+    public function injectConsentmanagerRepository(ConsentmanagerRepository $consentmanagerRepository): void
     {
         $this->consentmanagerRepository = $consentmanagerRepository;
     }
 
-    /**
-     * action list
-     * 
-     * @return void
-     */
-    public function listAction()
+    public function listAction(): ResponseInterface
     {
-        $baseUrlToBackend = $this->request->getBaseUri();
-        $baseUrl = str_replace('typo3/','',$baseUrlToBackend);
-        $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
-        $filePaths = $this->includeFiles();
-        $this->view->assignMultiple(
-            [
-                'filePaths' => $filePaths,
-                'baseUrl' => $baseUrl
-            ]
-        );
+        return $this->htmlResponse();
     }
 
-    /**
-     * action edit
-     * 
-     * @return void
-     */
-    public function editAction()
+    public function editAction(): ResponseInterface
     {
+        $this->pageRenderer->addCssFile(
+            PathUtility::getPublicResourceWebPath('EXT:consentmanager_v2/Resources/Public/css/custom_v2.css')
+        );
+        $this->pageRenderer->addJsFooterFile(
+            PathUtility::getPublicResourceWebPath('EXT:consentmanager_v2/Resources/Public/js/custom_v2.js')
+        );
+
         $consentmanager = $this->consentmanagerRepository->selectValue();
-        $filePaths = $this->includeFiles();
-        $this->view->assignMultiple(
-            [
-                'filePaths' => $filePaths,
-                'consentmanagers' => $consentmanager
-            ]
-        );
+        $this->view->assignMultiple([
+            'consentmanagers' => $consentmanager,
+            'typeAutomatic' => ($consentmanager['type'] ?? '') === 'automatic',
+            'typeSemiAutomatic' => ($consentmanager['type'] ?? '') === 'semi_automatic',
+        ]);
+        return $this->htmlResponse();
     }
 
-    /**
-     *To include files
-     */
-    public function includeFiles()
-    {  
-        $baseUrlToBackend = $this->request->getBaseUri();
-        $baseUrl = str_replace('typo3/','',$baseUrlToBackend);
-        $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
-        $extensionPath = PathUtility::stripPathSitePrefix(
-            ExtensionManagementUtility::extPath($this->request->getControllerExtensionKey()));
-        $prefixPath = $baseUrl.$extensionPath;
-        $typo3ver = strstr(VersionNumberUtility::getNumericTypo3Version(), ".",true );
-        if($typo3ver <= '11'){
-            $customCheckerCss = $prefixPath.'Resources/Public/css/custom.css';
-            $jsScript = $prefixPath . 'Resources/Public/js/jquery-3.3.1.min.js';
-            $customScript = $prefixPath . 'Resources/Public/js/custom.js';
-        } else {
-            $customCheckerCss = $extensionPath.'Resources/Public/css/custom.css';
-            $jsScript = $extensionPath . 'Resources/Public/js/jquery-3.3.1.min.js';
-            $customScript = $extensionPath . 'Resources/Public/js/custom.js';
-        }
-        $filePaths = [
-            'customCheckerCss' => $customCheckerCss,
-            'jsScript' => $jsScript,
-            'customScript' => $customScript
-        ];
-        return $filePaths;
-    }
-
-    /**
-     * action check
-     * 
-     * @return void
-     */
-    public function checkAction()
+    public function checkAction(): ResponseInterface
     {
         $userData = $this->request->getArguments();
-        if(!empty($userData['cmpId']) && !empty($userData['type'])) {
+        if (!empty($userData['cmpId']) && !empty($userData['type'])) {
             $consentmanagers = $this->consentmanagerRepository->selectValue();
 
-            // Check CMP Code ID value is string or integer for fallback
-            $cmpcodeid_check = (is_numeric($userData['cmpId'])) ? 0 : 1;
-            $cdnUrl = (!empty($userData['cdnurl'])) ? $userData['cdnurl'] : 'https://cdn.consentmanager.net';
-            $deliveryUrl = (!empty($userData['deliveryurl'])) ? $userData['deliveryurl'] : 'https://delivery.consentmanager.net';
-            
-            // data array
+            $cmpcodeid_check = is_numeric($userData['cmpId']) ? 0 : 1;
+            $cdnUrl = !empty($userData['cdnurl']) ? $userData['cdnurl'] : 'https://cdn.consentmanager.net';
+            $deliveryUrl = !empty($userData['deliveryurl']) ? $userData['deliveryurl'] : 'https://delivery.consentmanager.net';
+
             $updateData = [
                 'cmp_id' => $userData['cmpId'],
                 'type' => $userData['type'],
                 'cdnurl' => $cdnUrl,
                 'deliveryurl' => $deliveryUrl,
-                'custom_field' => $userData['customField'],
-                'uid' => $consentmanagers['uid'],
-                'cmpcodeid_str' => $cmpcodeid_check
+                'custom_field' => $userData['customField'] ?? '',
+                'uid' => $consentmanagers['uid'] ?? null,
+                'cmpcodeid_str' => $cmpcodeid_check,
             ];
 
-            //value update to DB
             if (!empty($consentmanagers['cmp_id']) && !empty($consentmanagers['type'])) {
-                $updateValue = $this->consentmanagerRepository->updateValue($updateData);
-                if($updateValue == "updated") {
-                    $this->addFlashMessage('Your data has been updated successfully');
-                } 
+                $this->consentmanagerRepository->updateValue($updateData);
+                $this->addFlashMessage('Your data has been updated successfully');
             } else {
-                $insertValue = $this->consentmanagerRepository->insertValue($updateData);
-                if($insertValue == "saved") {
-                    $this->addFlashMessage('Your data has been saved successfully');
-                }
+                $this->consentmanagerRepository->insertValue($updateData);
+                $this->addFlashMessage('Your data has been saved successfully');
             }
-            $this->redirect('edit');
-        } else {
-            $this->redirect('edit');
         }
+
+        return $this->redirect('edit');
     }
 }

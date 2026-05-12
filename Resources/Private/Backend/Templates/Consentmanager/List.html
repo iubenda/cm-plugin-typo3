@@ -1,26 +1,28 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 <f:section name="content">
-    <link href="{filePaths.customCheckerCss}" rel="stylesheet" type="text/css" />
-    <div class="contentbg">
-        <div class="container">
-            <img src="{baseUrl}typo3conf/ext/consentmanager_v2/Resources/Public/Icons/logo.png" class="img-pos" />
-            <h1>Welcome to Consent Manager
-            </h1>
-                <div class="tx_consentmanager">
-                    <h3>Follow the below steps to set up your Consent Manager.</h3>
-                    <ul>
-                        <li>First get your CMP Code-ID. Here is the link to register <a href="https://www.consentmanager.net/" target="_blank">https://www.consentmanager.net/</a>. We will provide you CMP Code-ID after registration.</li>
-                        <li>Enter your CMP Code-ID in the Consent Manager settings page (Click the get started button below to access the settings page)</li>
-                        <li>Choose your blocking mode (Automatic / Semi-Automatic)</li>
-                        <li>Enter Custom HTML code (optional)</li>
-                        <li>Click Submit button</li>
-                    </ul>
-                    <div>
-                        <f:link.action action="edit"><button class="btn btn-submit">Get started</button></f:link.action>
-                    </div>
-                </div>
+
+    <div class="cm-module">
+        <div class="card">
+            <div class="card-header d-flex align-items-center gap-3">
+                <f:image src="EXT:consentmanager_v2/Resources/Public/Icons/cmplogo.svg" alt="Consent Manager" class="cm-card-logo" style="height:34px;width:auto;flex-shrink:0;" />
+                <h2 class="card-title">Welcome to Consent Manager</h2>
+            </div>
+            <div class="card-body">
+                <p class="mb-3" style="font-size:14px;color:#3a4a5a;">Follow the steps below to get your Consent Manager running:</p>
+                <ol class="cm-setup-steps mb-4">
+                    <li>Register at <a href="https://www.consentmanager.net/" target="_blank">consentmanager.net</a> to obtain your <strong>CMP Code-ID</strong>.</li>
+                    <li>Enter your CMP Code-ID on the settings page.</li>
+                    <li>Choose your blocking mode: <strong>Automatic</strong> or <strong>Semi-Automatic</strong>.</li>
+                    <li>Optionally add custom HTML code.</li>
+                    <li>Click <strong>Submit</strong> to save.</li>
+                </ol>
+                <f:link.action action="edit">
+                    <button class="btn btn-primary">Get started →</button>
+                </f:link.action>
+            </div>
         </div>
     </div>
+
 </f:section>
 </html>
