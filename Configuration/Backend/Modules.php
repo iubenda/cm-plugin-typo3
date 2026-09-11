@@ -4,7 +4,7 @@ return [
     'web_consentmanagerv2' => [
         'parent' => 'web',
         'position' => [],
-        'access' => 'user,group',
+        'access' => 'user',
         'iconIdentifier' => 'consent_manager-plugin-consentmanagers',
         'labels' => 'LLL:EXT:consentmanager_v2/Resources/Private/Language/locallang_consentmanagerv2.xlf',
         'extensionName' => 'ConsentmanagerV2',
