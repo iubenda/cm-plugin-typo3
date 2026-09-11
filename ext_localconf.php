@@ -1,13 +1,6 @@
 <?php
 defined('TYPO3') || die();
 
-(function () {
-    $iconRegistry = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(
-        \TYPO3\CMS\Core\Imaging\IconRegistry::class
-    );
-    $iconRegistry->registerIcon(
-        'consent_manager-plugin-consentmanagers',
-        \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
-        ['source' => 'EXT:consentmanager_v2/Resources/Public/Icons/cmplogo.svg']
-    );
-})();
+// The module icon is registered in Configuration/Icons.php: instantiating the
+// IconRegistry in ext_localconf.php is not allowed any more since TYPO3 v12
+// and throws a RuntimeException on v14.
